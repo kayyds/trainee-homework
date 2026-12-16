@@ -1,0 +1,37 @@
+[
+  {
+    "name": "张三",
+    "department": "研发部",
+    "phone": "13800138001"
+  },
+  {
+    "name": "李四",
+    "department": "产品部",
+    "phone": "13800138002"
+  },
+  {
+    "name": "王五",
+    "department": "研发部",
+    "phone": "13800138003"
+  },
+  {
+    "name": "张三（重复）",
+    "department": "研发部",
+    "phone": "13800138001"
+  },
+  {
+    "name": "赵六",
+    "department": "运维部",
+    "phone": "13800138004"
+  },
+  {
+    "name": "钱七",
+    "department": "研发部",
+    "phone": "13800138005"
+  },
+  {
+    "name": "孙八",
+    "department": "",
+    "phone": "13800138006"
+  }
+]
