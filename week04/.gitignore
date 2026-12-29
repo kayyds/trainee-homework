@@ -1,0 +1,17 @@
+# SQLite 数据库及临时日志（不提交测试数据到仓库）
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite3
+
+# Python 字节码与缓存
+__pycache__/
+*.py[cod]
+
+# 编辑器与虚拟环境
+.idea/
+.vscode/
+.venv/
+venv/
+.env
