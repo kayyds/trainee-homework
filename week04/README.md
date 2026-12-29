@@ -32,20 +32,29 @@ week04/
 
 环境要求：Python 3.8+（仅使用标准库，无需执行 `pip install`）和 `curl`。
 
-1. **克隆并进入仓库根目录**（若已克隆请跳过克隆命令）：
-   ```bash
-   git clone [https://github.com/kayyds/trainee-homework.git](https://github.com/kayyds/trainee-homework.git)
-   cd trainee-homework
-   ```
-2. **启动待办清单服务**（监听 `http://127.0.0.1:8000`）：
-   ```bash
-   python3 week04/app.py
-   ```
-   终端打印以下提示即表示启动成功（保持该终端运行，另开一个终端调用 `curl`）：
-   ```text
-   待办清单服务已启动：[http://127.0.0.1:8000/todos](http://127.0.0.1:8000/todos) （按 Ctrl+C 或点停止按钮退出）
-   ```
-   *(若在 `week04/` 目录下直接运行 `python3 app.py` 同样可行，数据库文件固定读写 `week04/todos.db`。)*
+1. 克隆并进入仓库根目录（若已克隆请跳过）：
+
+```bash
+git clone https://github.com/kayyds/trainee-homework.git
+```
+
+```bash
+cd trainee-homework
+```
+
+2. 启动待办清单服务（监听 `[http://127.0.0.1:8000](http://127.0.0.1:8000)`）：
+
+```bash
+python3 week04/app.py
+```
+
+终端打印以下提示即表示启动成功（**保持该终端运行，另开一个新的 WSL 终端执行下面的 `curl` 命令**）：
+
+```text
+待办清单服务已启动：http://127.0.0.1:8000/todos （按 Ctrl+C 或点停止按钮退出）
+```
+
+> 若在 `week04/` 目录下直接运行 `python3 app.py` 同样可行，数据库文件固定读写 `week04/todos.db`。
 
 ### 数据库表结构
 
@@ -67,40 +76,75 @@ week04/
 | `GET /todos?q=关键词` | 按标题模糊过滤（参数化 `LIKE` 查询） | `200 OK` | `400`（空 `q`）/ `404`（查无结果） |
 | 其他路径 | 未知接口兜底 | - | `404 Not Found` |
 
-### `curl` 调用示例
+### `curl` 调用示例（点击代码块右上角复制按钮即可直接运行）
 
-> 若终端配置了全局代理且未将 `127.0.0.1` 加入 `no_proxy`，请在 `curl` 后加上 `--noproxy '*'`。
+> 所有示例均为 WSL / Bash 单行命令；若终端配置了全局代理且请求 `127.0.0.1` 失败，请在 `curl` 后加上 `--noproxy '*'`。
+
+1. 新增中文待办（预期 `201 Created`）：
 
 ```bash
-# 1. 新增待办（POST /todos -> 201 Created）
-curl -i -X POST [http://127.0.0.1:8000/todos](http://127.0.0.1:8000/todos) \
-  -H "Content-Type: application/json" \
-  -d '{"title": "复习 SQL 关联查询"}'
+curl -i -X POST http://127.0.0.1:8000/todos -H "Content-Type: application/json" -d '{"title": "复习 SQL 关联查询"}'
+```
 
-curl -i -X POST [http://127.0.0.1:8000/todos](http://127.0.0.1:8000/todos) \
-  -H "Content-Type: application/json" \
-  -d '{"title": "learn HTTP", "done": true}'
+2. 新增英文且已完成的待办（预期 `201 Created`）：
 
-# 2. 查询全部待办（GET /todos -> 200 OK）
-curl -i [http://127.0.0.1:8000/todos](http://127.0.0.1:8000/todos)
+```bash
+curl -i -X POST http://127.0.0.1:8000/todos -H "Content-Type: application/json" -d '{"title": "learn HTTP", "done": true}'
+```
 
-# 3. 按关键词过滤（GET /todos?q=关键词 -> 200 OK）
-curl -i "[http://127.0.0.1:8000/todos?q=HTTP](http://127.0.0.1:8000/todos?q=HTTP)"
-curl -i -G --data-urlencode "q=复习" [http://127.0.0.1:8000/todos](http://127.0.0.1:8000/todos)
+3. 查询全部待办（预期 `200 OK`）：
 
-# 4. 异常场景验证（400 / 404）
-curl -i -G --data-urlencode "q=不存在的待办" [http://127.0.0.1:8000/todos](http://127.0.0.1:8000/todos)
-curl -i "[http://127.0.0.1:8000/todos?q=](http://127.0.0.1:8000/todos?q=)"
-curl -i -X POST [http://127.0.0.1:8000/todos](http://127.0.0.1:8000/todos) -H "Content-Type: application/json" -d 'not-json'
-curl -i -X POST [http://127.0.0.1:8000/todos](http://127.0.0.1:8000/todos) -H "Content-Type: application/json" -d '{}'
-curl -i [http://127.0.0.1:8000/unknown](http://127.0.0.1:8000/unknown)
+```bash
+curl -i http://127.0.0.1:8000/todos
+```
+
+4. 按英文关键词过滤（预期 `200 OK`）：
+
+```bash
+curl -i "http://127.0.0.1:8000/todos?q=HTTP"
+```
+
+5. 按中文关键词过滤（预期 `200 OK`）：
+
+```bash
+curl -i -G --data-urlencode "q=复习" http://127.0.0.1:8000/todos
+```
+
+6. 查无匹配记录（预期 `404 Not Found`）：
+
+```bash
+curl -i -G --data-urlencode "q=不存在的待办" http://127.0.0.1:8000/todos
+```
+
+7. 空关键词参数（预期 `400 Bad Request`）：
+
+```bash
+curl -i "http://127.0.0.1:8000/todos?q="
+```
+
+8. 非法 JSON 请求体（预期 `400 Bad Request`）：
+
+```bash
+curl -i -X POST http://127.0.0.1:8000/todos -H "Content-Type: application/json" -d 'not-json'
+```
+
+9. 缺少 `title` 字段（预期 `400 Bad Request`）：
+
+```bash
+curl -i -X POST http://127.0.0.1:8000/todos -H "Content-Type: application/json" -d '{}'
+```
+
+10. 访问不存在的路径（预期 `404 Not Found`）：
+
+```bash
+curl -i http://127.0.0.1:8000/unknown
 ```
 
 ### 验证重启后数据持久化
 
 1. 在运行服务的终端按 `Ctrl + C` 停止服务。
 2. 再次执行 `python3 week04/app.py` 重启服务。
-3. 执行 `curl -i http://127.0.0.1:8000/todos`，此前写入的待办记录和 `id` 依然完整保留。
+3. 在另一个终端执行 `curl -i [http://127.0.0.1:8000/todos](http://127.0.0.1:8000/todos)`，此前写入的待办记录和 `id` 依然完整保留。
 
 ### 遇到的问题与解决
 
@@ -108,4 +152,4 @@ curl -i [http://127.0.0.1:8000/unknown](http://127.0.0.1:8000/unknown)
 - **空查询参数 `?q=` 被忽略**：默认情况下 `parse_qs()` 会丢弃空值参数，导致 `?q=` 误返回全量列表。改为 `parse_qs(parsed.query, keep_blank_values=True)` 后可正确拦截并返回 `400`。
 - **SQLite 布尔值与 SQL 注入**：SQLite 无独立布尔列类型，用 `INTEGER`（`0`/`1`）存储并在返回前转为 Python 布尔值；所有查询均使用 `?` 参数化占位符防止 SQL 注入。
 - **Windows 与 WSL 换行符 / 权限差异**：从 Windows 挂载盘迁入代码时通过 `sed -i 's/\r$//'` 和 `chmod 644` 统一为 `LF` 换行与普通文件权限。
-- **Windows PowerShell 引号转义**：PowerShell 5.1 下 `curl.exe -d` 需转义双引号，在 WSL/Bash 中可直接使用单引号包裹 JSON 并配合 `--data-urlencode` 传递中文参数。
+- **命令复制踩坑**：多行 `curl` 从富文本处复制时容易出现 `\\` 转义和 Markdown 链接括号报错，现已改为单行独立代码块，支持一键复制运行；Windows PowerShell 5.1 下调用时需改用 `curl.exe` 并转义双引号。
