@@ -42,7 +42,7 @@ git clone https://github.com/kayyds/trainee-homework.git
 cd trainee-homework
 ```
 
-2. 启动待办清单服务（监听 `[http://127.0.0.1:8000](http://127.0.0.1:8000)`）：
+2. 启动待办清单服务（监听 `http://127.0.0.1:8000`）：
 
 ```bash
 python3 week04/app.py
@@ -144,7 +144,7 @@ curl -i http://127.0.0.1:8000/unknown
 
 1. 在运行服务的终端按 `Ctrl + C` 停止服务。
 2. 再次执行 `python3 week04/app.py` 重启服务。
-3. 在另一个终端执行 `curl -i [http://127.0.0.1:8000/todos](http://127.0.0.1:8000/todos)`，此前写入的待办记录和 `id` 依然完整保留。
+3. 在另一个终端执行 `curl -i http://127.0.0.1:8000/todos`，此前写入的待办记录和 `id` 依然完整保留。
 
 ### 遇到的问题与解决
 
